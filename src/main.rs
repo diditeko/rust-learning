@@ -252,11 +252,12 @@ fn variable_scope (){
     // println!("outer scope b: {}", b); // b hanya tersedia di blok dalam
 }
 
-// Rust mengelola memori lewat ownership tanpa memerlukan garbage collector.
-// Stack menyimpan frame pemanggilan fungsi dengan urutan last in, first out.
-// Di contoh ini, String lokal menyimpan pointer, panjang, dan kapasitas.
-// Pointer menunjuk ke buffer teks di heap yang dialokasikan oleh allocator.
-// Saat fungsi selesai, String di-drop dan memori buffer dibebaskan.
+/* memori management in rust
+is like garbage collcetion in java and golang
+Rust membagai data memori jadi 2 yaitu stack and heap
+stack bgian dmana data disimpan dalam structur tumpukan, last in first out, semua datanya fixed size
+Heap,dmana untuk menyimpan data di heap akan melakukan request ke heap,lalu didalammnya memory allocator bertugas mencari ruangan yg kosong.setalah itu akan di beri pointer(petunjuk) kmna lokasi data di heap
+pointer ini berukuran fixed size dan disimpan di stack */
 
 #[test]
 fn stack_heap () {
