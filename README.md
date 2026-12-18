@@ -2,7 +2,7 @@
 
 I'm learning Rust through small examples I can run one at a time. I started with `Hello, world!` and then explored how Rust handles variables, types, and changes to a value.
 
-All five exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
+My latest exercise explores which variables are still available after a block ends. All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
 
 ## Getting started
 
@@ -14,7 +14,7 @@ cd rust-learning
 cargo run
 ```
 
-The main program prints `Hello, world!`. Each exercise is a separate `#[test]` function. To run all five and see what they print, use the following command.
+The main program prints `Hello, world!`. Each exercise is a separate `#[test]` function. Run the full set and see what each function prints with this command.
 
 ```sh
 cargo test -- --show-output
@@ -31,6 +31,24 @@ These exercises use `println!` without assertions. A passing test means the func
 | `test_mutable` | Change a variable's value with `let mut`. |
 | `static_typing` | Explore why a variable of type `&str` can't hold an integer. |
 | `shadowing` | Reuse a name for a new variable with a different type. |
+| `explicit`, `number` | Specify types such as `i32` and `f64`. |
+| `number_conversion`, `number_op` | Cast numbers with `as`, multiply integers, and divide floating-point values. |
+| `augmentend_assignment` | Update a value with `+=`. |
+| `boolean`, `comparison_operator`, `op_boolean` | Combine attendance and grade checks with `&&`. |
+| `char` | Write character literals using single quotes. |
+| `tuple`, `mutable_tuple` | Destructure a tuple and update individual fields. |
+| `test_unit` | Inspect the unit value `()` returned by a function. |
+| `array`, `array_mutable`, `dimensional_array` | Read and update elements, check array length, and index a 2×2 matrix. |
+| `constant` | Define constants at module and function level. |
+| `variable_scope` | Trace which variables are visible inside and outside a nested block. |
+
+## What happens when a block ends?
+
+```sh
+cargo test variable_scope -- --nocapture
+```
+
+The inner block can read both `a` and `b`. After the closing brace, only `a` is still in scope. Uncomment the last `println!` in `variable_scope` and run the command again to see compiler error `E0425`. Comment it out again to run the tests.
 
 ## How does `mut` differ from shadowing?
 

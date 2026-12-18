@@ -42,3 +42,212 @@ fn shadowing() {
     let name = 10;
     println!("hello {}", name);
 }
+
+#[test]
+/* 2 data type in rust scalar & compound
+scalar is single value = str, int, float , boolean,char
+compound is multi value = tuple & aray */
+// rust can auto detect datatype but we can explicit the data type with :
+fn explicit() {
+    let age: i32 = 20;
+    println!("{}",age);
+}
+
+#[test]
+//type number
+fn number() {
+    let a: i32 =20;
+    println!("{}",a);
+
+    let b: f64 = 10.5;
+    println!("{}",b);
+}
+
+#[test]
+//number conversion can use as
+fn number_conversion() {
+    let a: i8 = 10;
+    println!("{}",a);
+
+    let b: i16 = a as i16;
+    println!("{}",b);
+
+    let c: i32 = a as i32;
+    println!("{}",c);
+}
+
+#[test]
+//operation number
+fn number_op() {
+    let a = 12;
+    let b = 8;
+    let c = b * a;
+    let d: f64 = a as f64 / b as f64;
+    println!("{}",c);
+    println!("{}",d);
+}
+
+#[test]
+//augmentend assignmnet
+fn augmentend_assignment() {
+    let mut a = 10;
+    println!("{}",a);
+
+    a += 10;
+    println!("{}",a);
+}
+
+#[test]
+//boolean
+fn boolean(){
+    let a = true;
+    let b:bool = false;
+    println!("{}{}", a,b);
+}
+
+#[test]
+//comparison operator
+//hasilnya boolean
+fn comparison_operator() {
+    let result: bool = 10 > 20;
+    println!("{}",result)
+}
+
+#[test]
+//operasi boolean (&&=and,||=or,!=kebalikan)
+fn op_boolean(){
+    let absen = 70;
+    let nilai_akhir = 80;
+
+    let lulus = absen >= 75;
+    let lulus_nilai = nilai_akhir >= 75;
+    let lulus_final = lulus && lulus_nilai;
+    println!("{}",lulus_final);
+}
+
+#[test]
+//type data char pake petik 1
+fn char() {
+    let char1: char = 'a';
+    let char2: char = 'b';
+
+    println!("{} {}", char1, char2);
+}
+
+
+#[test]
+//tuple
+//saat println itu pke debugging information {:?}
+fn tuple() {
+    let data: (i32, f64, bool) = (10, 20.5, true);
+    println!("{:?}",data);
+
+    //akses data tuple bisa pake .
+    // let a = data.0;
+    // let b = data.1;
+    // let c = data.2;
+
+    // println!("{} {} {}", a, b, c)
+
+    // destructing tuple = membongkar tuple dan simpan dlam variable
+    // jika ada data yg g dibutuhkan pake _
+
+    let (a, b, c) = data;
+    println!("{} {} {}", a, b, c);
+}
+
+#[test]
+//data tuple yg bisa diubah
+fn mutable_tuple() {
+    let mut data: (i32, f64, bool) = (10, 20.5, true);
+    println!("{:?}",data);
+
+    let (a, b, c) = data;
+    println!("{} {} {}", a, b, c);
+
+    data.0 = 20;
+    data.1 = 30.4;
+    data.2 = false;
+    println!("{:?}", data);
+}
+
+//unit == tuple kosong
+fn unit() {
+    println!("hello");
+}
+
+#[test]
+fn test_unit() {
+    let result = unit();
+    println!("{:?}",result)
+}
+
+//ARRAY = hnya satu data dan pke []
+#[test]
+fn array() {
+    let array: [i32; 5]= [1,2,3,4,5];
+    println!("{:?}",array);
+
+    //mengakses array
+    let a = array[0];
+    let b = array[1];
+    println!("{} {}", a,b)
+}
+
+#[test]
+fn array_mutable() {
+    let mut array: [i32; 5]= [1,2,3,4,5];
+    println!("{:?}",array);
+
+    let a = array[0];
+    let b = array[1];
+    println!("{} {}", a,b);
+
+    array[0] = 10;
+    array [1] = 50;
+    println!("{:?}", array);
+
+    //get panjang array
+    let length: usize = array.len();
+    println!("{}", length);
+}
+
+//two dimensional array
+#[test]
+fn dimensional_array() {
+    let matrix: [[i32;2]; 2] = [
+        [1,2],
+        [3,4]
+    ];
+
+    println!("{:?}",matrix);
+    println!("{}",matrix[0][0]);
+    println!("{}",matrix[0][1]);
+    println!("{}",matrix[1][0]);
+    println!("{}",matrix[1][1]);
+}
+
+//constant =variable immutable use const
+// const vs let itu const tidak memiliki mutable dan nama const biasanya hruf besar
+const MAXIMUM: i32 = 100;
+
+#[test]
+fn constant () {
+    const MINIMUM:i32 = 0;
+    println!("[{} {}]",MINIMUM,MAXIMUM);
+}
+
+#[test]
+//variable scope itu dmana varibale bisa digunakan
+fn variable_scope (){
+    let a = 1;  //variable scope
+
+    {// innner scope
+        println!("inner scope a: {}", a);
+        let b = 2;
+        println!("inner scope b: {}", b);
+    }
+
+    println!("outer scope a: {}", a);
+    // println!("outer scope b: {}", b); // E0425: b hanya tersedia di blok dalam
+}
