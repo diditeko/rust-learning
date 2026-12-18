@@ -2,7 +2,7 @@
 
 I'm learning Rust through small examples I can run one at a time. I started with `Hello, world!` and then explored how Rust handles variables, types, and changes to a value.
 
-My latest exercise explores which variables are still available after a block ends. All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
+My latest exercise explores how Rust manages memory on the stack and heap. All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
 
 ## Getting started
 
@@ -41,6 +41,17 @@ These exercises use `println!` without assertions. A passing test means the func
 | `array`, `array_mutable`, `dimensional_array` | Read and update elements, check array length, and index a 2×2 matrix. |
 | `constant` | Define constants at module and function level. |
 | `variable_scope` | Trace which variables are visible inside and outside a nested block. |
+| `stack_heap` | Follow two function calls to see when each local `String` releases its heap buffer. |
+
+## Memory management in Rust
+
+```sh
+cargo test stack_heap -- --nocapture
+```
+
+The exercise prints `10, messi` followed by `20, ronaldo`. Each function has its own stack frame. In the usual stack model, the local integer and the `String` metadata (pointer, length, and capacity) live in that frame. The text itself lives in a buffer on the heap.
+
+When `function_a` returns, Rust drops its local `String` and frees the buffer for `"messi"` before `function_b` starts. Rust uses ownership to manage this memory without a garbage collector.
 
 ## What happens when a block ends?
 

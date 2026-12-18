@@ -35,7 +35,7 @@ fn static_typing() {
 
 #[test]
 fn shadowing() {
-    //memakai nama yg sama pada variable yg berbeda tpi varibale yg pertama bakal tertut
+    //memakai nama yg sama pada variable yg berbeda tpi varibale yg pertama bakal tertutup
     let name = "violet evegarden";
     println!("hello {}", name);
 
@@ -249,5 +249,31 @@ fn variable_scope (){
     }
 
     println!("outer scope a: {}", a);
-    // println!("outer scope b: {}", b); // E0425: b hanya tersedia di blok dalam
+    // println!("outer scope b: {}", b); // b hanya tersedia di blok dalam
+}
+
+// Rust mengelola memori lewat ownership tanpa memerlukan garbage collector.
+// Stack menyimpan frame pemanggilan fungsi dengan urutan last in, first out.
+// Di contoh ini, String lokal menyimpan pointer, panjang, dan kapasitas.
+// Pointer menunjuk ke buffer teks di heap yang dialokasikan oleh allocator.
+// Saat fungsi selesai, String di-drop dan memori buffer dibebaskan.
+
+#[test]
+fn stack_heap () {
+    function_a ();
+    function_b ();
+}
+
+fn function_a(){
+    let a = 10;
+    let b = String :: from ("messi");
+
+    println!("{}, {}",a, b)
+}
+
+fn function_b(){
+    let a = 20;
+    let b = String :: from ("ronaldo");
+
+    println!("{}, {}",a, b)
 }
