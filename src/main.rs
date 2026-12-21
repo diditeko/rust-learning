@@ -253,7 +253,6 @@ fn variable_scope (){
 }
 
 /* memori management in rust
-is like garbage collcetion in java and golang
 Rust membagai data memori jadi 2 yaitu stack and heap
 stack bgian dmana data disimpan dalam structur tumpukan, last in first out, semua datanya fixed size
 Heap,dmana untuk menyimpan data di heap akan melakukan request ke heap,lalu didalammnya memory allocator bertugas mencari ruangan yg kosong.setalah itu akan di beri pointer(petunjuk) kmna lokasi data di heap
@@ -277,4 +276,38 @@ fn function_b(){
     let b = String :: from ("ronaldo");
 
     println!("{}, {}",a, b)
+}
+
+//string and &str(string slice)
+// &str itu string yg fixed jdi bisa disimpan distack sedangkan string bisa mengembang disimpan di heap
+// karna &str itu fixed size maka opearasi &str immutable isi datanya g bisa diubah
+//ketika dibuat variable mutable dan mengubah isi data &str yg sbnearnya terjadinya mengganti isi varibale bukan mngubah isi dri &str
+//&str
+#[test]
+fn string(){
+    let name: &str = " didit eko setyo ";
+    let trim: &str = name.trim();
+
+    println!("{}",trim);
+    println!("{}",name);
+
+    let mut username: &str ="vio";
+    println!("{}", username);
+    username ="budi";// ini yg berubah bukan string slicenya tapi variablenya sehingga data vio msh tetap ada di memory stack
+    println!("{}",username); 
+}
+
+//string
+#[test]
+fn string_type() {
+    let mut name: String =String::from("viole");
+    name.push_str(" evegarden");
+    println!("{}",name);
+
+    name.replace("viole","naruto");
+    println!("{}",name); //repalce ini membuat hasil baru buakn mngagnti value stringnya jdi kalo kita tidak bikin variable baru hasilnya tetap viole evergaraden
+
+    let name2 = name.replace("viole","naruto");
+    println!("{}",name2);// baru berubah
+
 }
