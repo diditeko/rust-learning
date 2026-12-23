@@ -353,3 +353,55 @@ fn ownership_movement(){
 
     println!("{}",name2 );
 }
+
+/* CLONE
+lalu bgaimana cara kita copy data di heap ??? yak pake clone
+saat kita memanggil clone() maka method akan mengcopy data string menjadi data string baru
+semua tipe data yg dismpan di heap di rust memiliki methode clone() */
+#[test]
+fn clone () {
+    let name1 = String::from("dett");
+    let name2 = name1.clone();
+
+    println!("{}", name2);
+}
+
+//IF Expression
+#[test]
+fn if_expression () {
+    let value = 9;
+
+    let result = if value >= 8 {
+        "good"
+    } else if value >= 6 {
+        "not bad"
+    } else {
+        "bad"
+    };
+
+    println!("result: {}", result)
+}
+
+#[test]
+/*0.0..=1.0	Rentang 0.0 sampai 1.0, inklusif
+.contains(&score)	Memeriksa apakah score berada dalam rentang
+!	Membalik nilai boolean*/
+fn sentiment_analysis () {
+    let score: f64 = 0.85;
+    
+    let sentiment = if !(0.0..=1.0).contains(&score) { 
+        "Invalid score"
+    } else if score >= 0.80 {
+        "Very Positive"
+    } else if score >= 0.60 {
+        "Positive"
+    } else if score >= 0.40 {
+        "Neutral"
+    } else if score >= 0.20 {
+        "Negative"
+    } else {
+        "Very Negative"
+    };
+    println!("Sentiment: {}", sentiment);
+
+}

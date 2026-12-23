@@ -2,7 +2,7 @@
 
 I'm learning Rust through small examples I can run one at a time. I started with `Hello, world!` and then explored how Rust handles variables, types, and changes to a value.
 
-My latest exercises explore Rust's ownership rules, including what happens when I assign an integer or a `String` to a new variable. All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
+My latest exercises use `if` expressions to choose a result and classify a sentiment score. All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
 
 ## Getting started
 
@@ -47,6 +47,20 @@ These exercises use `println!` without assertions. A passing test means the func
 | `ownership_rules` | Follow two local values through nested scopes. |
 | `data_copy` | Copy an integer and use both variables afterward. |
 | `ownership_movement` | Move a `String` to a new variable by assignment. |
+| `clone` | Create an independent copy of an owned `String` with `.clone()`. |
+| `if_expression` | Assign the value of an `if` expression to a variable. |
+| `sentiment_analysis` | Validate a score and map it to one of five sentiment labels. |
+
+## Returning a value from `if`
+
+Each branch of an `if` expression can return a value. In `if_expression`, the branches return labels of the same type, `&str`. With an input of `9`, the exercise prints `result: good`.
+
+`sentiment_analysis` checks the inclusive range `0.0..=1.0` first, then checks thresholds from highest to lowest. Its example score of `0.85` prints `Sentiment: Very Positive`.
+
+```sh
+cargo test if_expression -- --nocapture
+cargo test sentiment_analysis -- --nocapture
+```
 
 ## Stack, heap, and ownership
 
