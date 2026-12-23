@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" role="img" aria-labelledby="title desc">
+  <title id="title">Stack, heap, and a String ownership move in Rust</title>
+  <desc id="desc">Before the move, name1 owns a String whose metadata points to dett on the heap. After the move, name2 owns the same buffer and name1 can no longer be used.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#4c1d95"/>
+    </marker>
+  </defs>
+  <rect width="880" height="380" rx="20" fill="#f8fafc"/>
+  <g font-family="system-ui, sans-serif" fill="#17233c">
+    <text x="24" y="43" font-size="27" font-weight="700">How a String move works</text>
+    <text x="24" y="69" font-size="16" fill="#475569">Stack metadata points to text on the heap.</text>
+    <g fill="#fff" stroke="#cbd5e1">
+      <rect x="24" y="90" width="406" height="238" rx="14"/>
+      <rect x="450" y="90" width="406" height="238" rx="14"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="42" y="120">Before the move</text>
+      <text x="468" y="120">After the move</text>
+    </g>
+    <g font-family="Consolas, monospace" font-size="14" fill="#334155">
+      <text x="42" y="150">let name1 = String::from("dett");</text>
+      <text x="468" y="150">let name2 = name1;</text>
+    </g>
+    <g font-size="15" font-weight="700">
+      <text x="42" y="187">STACK</text>
+      <text x="310" y="187">HEAP</text>
+      <text x="468" y="187">STACK</text>
+      <text x="736" y="187">HEAP</text>
+    </g>
+    <g fill="#dbeafe" stroke="#93c5fd">
+      <rect x="42" y="200" width="204" height="80" rx="10"/>
+      <rect x="468" y="200" width="204" height="80" rx="10"/>
+    </g>
+    <g fill="#ede9fe" stroke="#c4b5fd">
+      <rect x="310" y="200" width="102" height="80" rx="10"/>
+      <rect x="736" y="200" width="102" height="80" rx="10"/>
+    </g>
+    <g font-family="Consolas, monospace" font-size="19" font-weight="700">
+      <text x="54" y="232">name1</text>
+      <text x="480" y="232">name2</text>
+      <text x="361" y="247" text-anchor="middle">"dett"</text>
+      <text x="787" y="247" text-anchor="middle">"dett"</text>
+    </g>
+    <g font-size="15">
+      <text x="54" y="258">pointer · length · capacity</text>
+      <text x="480" y="258">pointer · length · capacity</text>
+      <text x="468" y="308" fill="#475569">name1 can no longer be used.</text>
+      <text x="24" y="358" fill="#334155">The move reuses the heap buffer. The buffer is freed when name2 is dropped.</text>
+    </g>
+  </g>
+  <g stroke="#4c1d95" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M251 240H305"/>
+    <path d="M677 240H731"/>
+  </g>
+</svg>

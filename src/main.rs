@@ -304,10 +304,52 @@ fn string_type() {
     name.push_str(" evegarden");
     println!("{}",name);
 
-    name.replace("viole","naruto");
-    println!("{}",name); //repalce ini membuat hasil baru buakn mngagnti value stringnya jdi kalo kita tidak bikin variable baru hasilnya tetap viole evergaraden
+    // name.replace("viole","naruto");
+    // println!("{}",name); //repalce ini membuat hasil baru buakn mngagnti value stringnya jdi kalo kita tidak bikin variable baru hasilnya tetap viole evergaraden
 
     let name2 = name.replace("viole","naruto");
     println!("{}",name2);// baru berubah
 
+}
+
+//ownership = digunakan rust mengelola data dimemoru tanpa harusnya ada fitur garbage collection
+//aturan di ownership :-setiap value dirust harus punya owner -dalam satu waktu hanya oleh ada satu owner - ketika owner keluar scope maka value akan di hapus
+#[test]
+fn ownership_rules() {
+    // a tidak bisa diakses disni,blum dideklarasikan
+    let a = 10; // a bisa diakses mulai dri sini
+    {// b tidak bisa diakses blum dideklarasikan
+        let b =20;
+        println!("{}",b);
+    }//scope b selesai, b dihapus, b tidak bisa diakses lgi
+
+    println!("{}",a)
+}//scope selesai,a dihapus, a tidak bisa di akses lgi
+
+/* data copy
+sesuai dgn ownership rules, setipa value hrus dimiliki satu owner pada satu waktu.
+semua data bersifat fixed size dan disimpan di stack, ketika ditambhakan variabel baru(owner baru) maka data akan dicopy dri variable lama
+maka dri itu tiap data akan selalu memiliki satau owner*/
+#[test]
+fn data_copy() {
+    let a = 10;
+    let b = a; //maka data a dri copy ke b
+
+    println!("{} {}",a, b);
+}
+
+/* ownership movement
+data copy itu tida berlaku untuk tipe data yg disimpan di heap
+sperti aturan ownership dalam satu value hanya dimiliki satu owner
+maka ketika kita buat variable baru(ownwer baru) dari variable lama(owner lama maka yg terjadi bukanlah copy tpi trasnfer ownership lama ke baru)
+setelah tf selesai owner lama tidak lgi dianggap valid digunakan*/
+#[test]
+fn ownership_movement(){
+    let name1 = String::from("dett");
+
+    //ownership dri name 1 dipindahkan ke name 2
+    let name2 = name1;
+    // name 1 itu g bisa diakses lgi siini
+
+    println!("{}",name2 );
 }

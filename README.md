@@ -2,7 +2,7 @@
 
 I'm learning Rust through small examples I can run one at a time. I started with `Hello, world!` and then explored how Rust handles variables, types, and changes to a value.
 
-My latest exercises explore borrowed string slices (`&str`) and owned strings (`String`). All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
+My latest exercises explore Rust's ownership rules, including what happens when I assign an integer or a `String` to a new variable. All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
 
 ## Getting started
 
@@ -44,6 +44,22 @@ These exercises use `println!` without assertions. A passing test means the func
 | `stack_heap` | Follow two function calls to see when each local `String` releases its heap buffer. |
 | `string` | Trim a string slice and reassign a variable to point to different text. |
 | `string_type` | Compare how `push_str` and `replace` affect an owned string. |
+| `ownership_rules` | Follow two local values through nested scopes. |
+| `data_copy` | Copy an integer and use both variables afterward. |
+| `ownership_movement` | Move a `String` to a new variable by assignment. |
+
+## Stack, heap, and ownership
+
+![Before and after a String move. The stack metadata moves from name1 to name2 and points to the same heap buffer.](docs/stack-heap-ownership.svg)
+
+In `ownership_movement`, `let name2 = name1;` transfers ownership of the `String`. Both panels show the same heap buffer. Rust considers `name1` moved, and `name2` now owns the buffer.
+
+In `data_copy`, `let b = a;` copies the integer because its type implements `Copy`. Both variables are still usable, and the exercise prints `10 10`. Copy behavior depends on the type. A fixed-size `String` value still manages a heap allocation and does not implement `Copy`.
+
+```sh
+cargo test ownership -- --nocapture
+cargo test data_copy -- --nocapture
+```
 
 ## What changes when I edit a string?
 
@@ -53,7 +69,7 @@ cargo test string -- --nocapture --test-threads=1
 
 In `string`, `trim()` returns a slice that skips the surrounding spaces. The original text keeps its spaces. A `&str` holds a pointer and a byte length. It can refer to a string literal in the program or to part of a heap-allocated `String`. Reassigning `username` changes which text it refers to.
 
-In `string_type`, `push_str()` appends text to `name`. The first call to `replace()` triggers a compiler warning because the exercise discards the new string. The next line prints the unchanged `name`. The second call saves the result in `name2`, so the final line prints the replacement.
+In `string_type`, `push_str()` appends text to `name`. The exercise then saves the new string returned by `replace()` in `name2` and prints it. The original `name` keeps its text after the append.
 
 ## Memory management in Rust
 
