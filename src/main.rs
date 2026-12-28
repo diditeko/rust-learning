@@ -496,3 +496,65 @@ fn array_itteration_forloop () {
         println!("value : {}",i);
     }
 }
+
+
+#[test]
+//type data range
+//jarak antara start and end
+//range itu type data collection like array
+fn range () {
+    let array: [&str; 5] =  ["A","B","C","D","E"];
+
+    let range = 0..5;//itu tanda start end range
+    println!("start : {}",range.start);
+    println!("end: {}",range.end);
+
+    for i in range {
+        println!("value: {}", array[i])
+    }
+}
+
+//Function
+//memanggil function
+fn say_hello() {
+    println!("hello");
+}
+
+#[test]
+fn test_hello () {
+    say_hello();
+}
+
+//parameters
+fn hello_name (fisrt_name: &str, last_name: &str) {
+    println!("hello {} {}",fisrt_name, last_name)
+}
+
+#[test]
+fn test_name () {
+    hello_name ("kurosaki", "ichigo");
+    hello_name ("uchiha", "bayu");
+}
+
+//return value
+fn factorial_loop(n: i32) -> i32 {
+    if n < 1 {
+        return 0;
+    }
+
+    let mut result =1;
+    for i in 1..=n { //ini range 1 smpe n
+        result *= i;
+    }
+
+    result
+}
+
+#[test]
+fn test_factorial () {
+    let result = factorial_loop(5);
+    println!("result : {}",result);
+
+    let result = factorial_loop(-10);
+    println!("result : {}",result);
+}

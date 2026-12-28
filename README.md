@@ -2,7 +2,7 @@
 
 I'm learning Rust through small examples I can run one at a time. I started with `Hello, world!` and then explored how Rust handles variables, types, and changes to a value.
 
-My latest exercises explore `loop`, `while`, and `for`, ending with a `for` loop that visits each element in an array. All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
+My latest exercises explore ranges and functions, from passing string slices as arguments to returning the result of a factorial loop. All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
 
 ## Getting started
 
@@ -56,6 +56,19 @@ These exercises use `println!` without assertions. A passing test means the func
 | `while_loop` | Use a condition to print even numbers from 0 through 10. |
 | `array_itteration` | Step through an array with a `while` loop and an index. |
 | `array_itteration_forloop` | Visit each array element directly with `for`. |
+| `range` | Use `0..5` to visit array indices 0 through 4. |
+| `test_hello` | Call a function with no arguments. |
+| `test_name` | Pass two `&str` arguments to a function. |
+| `test_factorial` | Return a value from a function that multiplies integers in an inclusive range. |
+
+## Ranges and function return values
+
+The range `0..5` excludes its end, so it yields the five indices of the array. The inclusive range `1..=n` includes `n`, so `factorial_loop(5)` multiplies 1 through 5 and returns `120`. The final expression `result` supplies the return value. The exercise uses an early `return 0` for inputs below 1.
+
+```sh
+cargo test range -- --nocapture
+cargo test test_factorial -- --nocapture
+```
 
 ## Iterating over an array with `for`
 
