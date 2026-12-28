@@ -383,6 +383,7 @@ fn if_expression () {
 }
 
 #[test]
+// latihan sentiment
 /*0.0..=1.0	Rentang 0.0 sampai 1.0, inklusif
 .contains(&score)	Memeriksa apakah score berada dalam rentang
 !	Membalik nilai boolean*/
@@ -404,4 +405,94 @@ fn sentiment_analysis () {
     };
     println!("Sentiment: {}", sentiment);
 
+}
+
+#[test]
+//Looping
+fn loop_expression () {
+    let mut counter =0;
+
+    loop {
+        counter += 1;
+
+        if counter >= 10{
+            break;
+        } else if counter % 2 == 0 {
+            continue;
+        }
+
+        println!("counter : {}", counter);
+    }
+}
+
+#[test]
+//return value loop
+fn loop_return_value () {
+    let mut counter = 0;
+    let result = loop {
+        counter += 1;
+        if counter > 10 {
+            break counter *2;
+        }
+    };
+
+    println!("counter : {}",result)
+}
+
+#[test]
+//loop label untuk memberi nama pd loop sehingga bisa memilih loop mana yg di hentikan
+fn loop_label () {
+    let mut number =1;
+    'outer:loop {
+        let mut i = 1;
+        loop{
+            if number > 10 {
+                break 'outer;
+            }
+
+            println! ("{} x {} = {}", number, i, number * i);
+            
+            i +=1;
+            if i >10{
+                break;
+            }
+        }
+
+        number +=1;
+    }
+}
+
+#[test]
+//while loop = perulangan dgn kondisi 
+fn while_loop () {
+    let mut counter = 0;
+    while counter <= 10 {
+        if counter % 2 == 0 {
+            println!("counter : {}", counter);
+        }
+        counter += 1;
+    }
+
+
+}
+
+#[test]
+fn array_itteration () {
+    let array: [&str; 5] = ["A","B","C","D","E"];
+    let mut index = 0;
+
+    while index < array.len() {
+        println!("value: {}",array[index]);
+        index +=1;
+    }
+}
+
+#[test]
+// diatas dilakukan cara manual pke while tpi case diatas bisa lebih mudah pake for loop
+fn array_itteration_forloop () {
+    let array: [&str; 5] = ["A","B","C","D","E"];
+
+    for i in array {
+        println!("value : {}",i);
+    }
 }

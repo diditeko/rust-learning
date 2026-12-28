@@ -2,7 +2,7 @@
 
 I'm learning Rust through small examples I can run one at a time. I started with `Hello, world!` and then explored how Rust handles variables, types, and changes to a value.
 
-My latest exercises use `if` expressions to choose a result and classify a sentiment score. All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
+My latest exercises explore `loop`, `while`, and `for`, ending with a `for` loop that visits each element in an array. All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
 
 ## Getting started
 
@@ -50,6 +50,20 @@ These exercises use `println!` without assertions. A passing test means the func
 | `clone` | Create an independent copy of an owned `String` with `.clone()`. |
 | `if_expression` | Assign the value of an `if` expression to a variable. |
 | `sentiment_analysis` | Validate a score and map it to one of five sentiment labels. |
+| `loop_expression` | Use `continue` to skip even numbers and `break` to stop the loop. |
+| `loop_return_value` | Use `break` with a value and assign the result of the loop. |
+| `loop_label` | Exit an outer loop by label while printing a multiplication table. |
+| `while_loop` | Use a condition to print even numbers from 0 through 10. |
+| `array_itteration` | Step through an array with a `while` loop and an index. |
+| `array_itteration_forloop` | Visit each array element directly with `for`. |
+
+## Iterating over an array with `for`
+
+Both array exercises print the elements from `A` through `E` in order. The `while` exercise checks the array length and increments an index. In the `for` exercise, `for i in array` gives the loop body the next element on each iteration.
+
+```sh
+cargo test array_itteration_forloop -- --nocapture
+```
 
 ## Returning a value from `if`
 
