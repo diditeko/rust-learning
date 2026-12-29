@@ -589,3 +589,66 @@ fn test_factorial_recrusive () {
     let result = factorial_recrusive (5);
     println!("{}",result);
 }
+
+/* OWNERSHIP & FUNCTION
+1. Tipe data yg disimpan di heap, ketika kita krm sbagai parameter maka secara otomatis ownership akan berpindah ke parameter  funtion yg di panggil
+jadi karena ownershipnya berpindah maka owner dan value akan dihapus dan tidak bisa digunakan lagi
+2. jika data di simpan di stack ketika dikrm sebagai parameter di function maka value akan di copy*/
+
+fn print_number (number: i32) {
+    println!("number : {}",number); // ini disimpan di stack karna fix size
+}
+
+fn hi (name: String) {
+    println!("Hi, {}",name); //di simpan diheap
+}
+
+#[test]
+fn test_hi (){
+    let number = 10;
+    print_number(number); // ketika ini dijalankan ternyata di copy dri let number = 10
+    println!("number : {}",number); // dan ini tetap bisa diakses
+
+    let name = String::from("didot");
+    hi(name); //nah kalo ini ownership bakal di transfer dri let name itu ke hi(name)
+    // println!("hi {}",name); //nah bedanya disini suah g bisa diakses karna ownership sudah di tranfer ke parameter hi(name)
+}
+
+/* RETURN VALUE OWNERSHIP
+1.Value heap yg kita kembalikan di function secara otomatis ownershipnya dimiliki oleh pemanggil fungsi tsb
+2. sedangkan jika value stack maka return value akan di copy oleh yg memanggil funtionnya */
+
+fn full_name (fisrt_name: String, last_name: String) -> String {
+    format!("{} {}",fisrt_name, last_name) //format itu untuk menggabungakan jdi full name
+}
+
+#[test]
+fn test_fullname () {
+    let fisrt_name = String::from("uchiha");
+    let last_name = String::from("naruto");
+
+    let name = full_name(fisrt_name,last_name); //saat disini ownership dri first_name dan last_name berpindah ke name sini
+    println!("{}",name);
+    // println!("{}",first_name); //jdi dsini dan dibawah g bisa lgi diakses karna ownership sudah berpindah
+    // println!("{}",last_name);
+}
+
+/* MENGEMBALIKAN OWNERSHIP
+Jika in case kita tidak ingin mengmabil ownership kita bisa kembalikan ownership dalam bentuk return value Tuple */
+
+fn full_names (first_name: String, last_name: String) -> (String, String, String) {
+    let full_name = format!("{} {}",first_name, last_name); //format itu untuk menggabungakan jdi full name
+
+    (first_name, last_name, full_name)
+}
+
+#[test]
+fn test_fullnames () {
+    let first_name = String::from("Monster");
+    let last_name = String::from("sigma");
+
+    let (first_name, last_name, name) = full_names(first_name,last_name); 
+    println!("{}",name);
+    println!("{}",first_name); 
+    println!("{}",last_name);
+}
