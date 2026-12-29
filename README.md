@@ -2,7 +2,7 @@
 
 I'm learning Rust through small examples I can run one at a time. I started with `Hello, world!` and then explored how Rust handles variables, types, and changes to a value.
 
-My latest exercises explore ranges and functions, from passing string slices as arguments to returning the result of a factorial loop. All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
+My latest exercises explore recursion by printing a message repeatedly and computing a factorial. All exercises are in [src/main.rs](src/main.rs). This project uses Rust 2024 and has no external dependencies.
 
 ## Getting started
 
@@ -60,6 +60,17 @@ These exercises use `println!` without assertions. A passing test means the func
 | `test_hello` | Call a function with no arguments. |
 | `test_name` | Pass two `&str` arguments to a function. |
 | `test_factorial` | Return a value from a function that multiplies integers in an inclusive range. |
+| `test_print_text` | Print a message recursively until the counter reaches zero. |
+| `test_factorial_recrusive` | Compute a factorial recursively, using `1` as the result for inputs of 0 or 1. |
+
+## Recursive functions
+
+A recursive function calls itself with an input that gets closer to its stopping condition. In `print_text`, each call prints the message and passes `times - 1` to the next call. At zero, the function returns immediately. The factorial exercise multiplies `n` by the result for `n - 1` and stops at `n <= 1`, so `5!` evaluates to `120`.
+
+```sh
+cargo test test_print_text -- --nocapture
+cargo test test_factorial_recrusive -- --nocapture
+```
 
 ## Ranges and function return values
 

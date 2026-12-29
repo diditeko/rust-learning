@@ -558,3 +558,34 @@ fn test_factorial () {
     let result = factorial_loop(-10);
     println!("result : {}",result);
 }
+
+
+//recursive function itu fungsi y memanggil drinya sendiri
+fn print_text (value: String, times: u32) {
+    if times ==0{
+        return;
+    } else {
+        println!("{}",value)
+    }
+
+    print_text(value, times - 1);//memanggil dirinya sendiri
+}
+
+#[test]
+fn test_print_text () {
+    print_text(String::from("naruto"),10);
+}
+
+fn factorial_recrusive(n:u32) -> u32  {
+    if n <=1 {
+        return 1;
+    }
+
+    n * factorial_recrusive (n -1)
+}
+
+#[test]
+fn test_factorial_recrusive () {
+    let result = factorial_recrusive (5);
+    println!("{}",result);
+}
