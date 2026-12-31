@@ -26,16 +26,7 @@ Most exercises demonstrate behavior by printing values. Read the output to see w
 
 A **reference** lets code access a value owned elsewhere. **Borrowing** is the act of taking a reference. In `test_reference`, the caller owns `first_name` and `last_name`. Passing `&first_name` and `&last_name` gives `full_name_reference` shared access to both strings. The function reads them and returns a new `String`. The caller can still print both originals afterward.
 
-```mermaid
-flowchart LR
-    First["Caller owns first_name: Monster"]
-    Last["Caller owns last_name: sigma"]
-    Fn["full_name_reference"]
-    Result["Caller owns name: Monster sigma"]
-    Fn -->|"reads via &first_name"| First
-    Fn -->|"reads via &last_name"| Last
-    Fn -->|"returns a new String"| Result
-```
+![Shared and mutable references side by side. The caller owns each String while the function reads or updates it through a reference.](docs/shared-and-mutable-borrows.svg)
 
 A shared reference such as `&String` lets this function read the text. Calling `push_str()` through it fails even if the caller declared the original binding with `let mut`.
 
@@ -43,22 +34,13 @@ A shared reference such as `&String` lets this function read the text. Calling `
 
 In `test_change_value2`, the caller declares `let mut value` and passes `&mut value` to `change_value2`. The function appends `" Test"` to the caller's existing string. The caller then borrows it again through `valueborrowing1` and calls the same function.
 
-```mermaid
-sequenceDiagram
-    participant Caller
-    participant Fn as change_value2
-    Note over Caller: Owns value = didit
-    Caller->>Fn: Pass &mut value
-    Note over Fn: Append Test to the caller's String
-    Fn-->>Caller: Return
-    Note over Caller: Print didit Test
-    Caller->>Fn: Pass valueborrowing1
-    Note over Fn: Append Test again
-    Fn-->>Caller: Return
-    Note over Caller: Print didit Test Test
-```
+### Why do two mutable references fail?
 
-For the same value, Rust allows multiple overlapping shared borrows or one active mutable borrow. A mutable borrow cannot overlap another borrow of that same value. In this exercise, the second borrow works because the first has already ended. Uncommenting both `valueborrowing2` lines would create two overlapping mutable borrows, since `valueborrowing1` is still used afterward.
+![Borrow timelines comparing E0499 when r1 and r2 overlap with a valid example where r1 is used before r2 is created.](docs/mutable-borrow-overlap.svg)
+
+Uncommenting both `valueborrowing2` lines triggers **E0499**. The diagram shortens the names to `r1` and `r2`. When Rust reaches the second `&mut value`, the first borrow is still active because `change_value2(r1)` comes later. Moving that call before the second borrow lets the first borrow end in time. Both references can be declared in the same block.
+
+The same rule also prevents a mutable borrow from overlapping a shared borrow of that value. It gives the mutable reference exclusive access while it is active.
 
 ```sh
 cargo test --locked test_reference -- --nocapture

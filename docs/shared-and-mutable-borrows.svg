@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="356" viewBox="0 0 880 356" role="img" aria-labelledby="title desc">
+  <title id="title">Shared and mutable String references in Rust</title>
+  <desc id="desc">The caller owns both Strings. A shared reference lets a function read first_name, while a mutable reference lets change_value2 append Test to value.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#4c1d95"/>
+    </marker>
+  </defs>
+  <rect width="880" height="356" rx="20" fill="#f8fafc"/>
+  <g font-family="system-ui, sans-serif" fill="#17233c">
+    <text x="24" y="43" font-size="27" font-weight="700">Two ways to borrow a String</text>
+    <text x="24" y="70" font-size="16" fill="#475569">The String stays with its owner while the function uses a reference.</text>
+    <g fill="#fff" stroke="#cbd5e1">
+      <rect x="24" y="92" width="406" height="238" rx="14"/>
+      <rect x="450" y="92" width="406" height="238" rx="14"/>
+    </g>
+    <g font-size="20" font-weight="700">
+      <text x="42" y="124">Shared reference</text>
+      <text x="468" y="124">Mutable reference</text>
+    </g>
+    <g font-family="Consolas, monospace" font-size="15">
+      <text x="42" y="152">full_name_reference(&amp;first_name, …)</text>
+      <text x="468" y="152">change_value2(&amp;mut value)</text>
+    </g>
+    <g font-size="13" font-weight="700" fill="#475569">
+      <text x="42" y="186">FUNCTION</text><text x="232" y="186">CALLER · OWNER</text>
+      <text x="468" y="186">FUNCTION</text><text x="658" y="186">CALLER · OWNER</text>
+    </g>
+    <g stroke-width="1">
+      <rect x="42" y="198" width="136" height="69" rx="10" fill="#ede9fe" stroke="#c4b5fd"/>
+      <rect x="468" y="198" width="136" height="69" rx="10" fill="#ede9fe" stroke="#c4b5fd"/>
+      <rect x="232" y="198" width="180" height="69" rx="10" fill="#dbeafe" stroke="#93c5fd"/>
+      <rect x="658" y="198" width="180" height="69" rx="10" fill="#dbeafe" stroke="#93c5fd"/>
+    </g>
+    <g font-family="Consolas, monospace" font-size="17" font-weight="700">
+      <text x="54" y="226">&amp;String</text>
+      <text x="480" y="226">&amp;mut String</text>
+      <text x="244" y="226">first_name</text>
+      <text x="670" y="226">value</text>
+    </g>
+    <g font-size="14" fill="#334155">
+      <text x="54" y="248">Read</text>
+      <text x="480" y="248">Read and write</text>
+      <text x="244" y="248">"Monster"</text>
+      <text x="670" y="248">"didit" → "didit Test"</text>
+      <text x="42" y="305">The caller can still print "Monster".</text>
+      <text x="468" y="305">The caller sees the updated text.</text>
+    </g>
+  </g>
+  <g stroke="#4c1d95" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M184 232H225"/>
+    <path d="M610 232H651"/>
+  </g>
+</svg>
