@@ -652,3 +652,69 @@ fn test_fullnames () {
     println!("{}",first_name); 
     println!("{}",last_name);
 }
+
+/* Jika kita tidak ingin mengambil ownership dri parameter maka tiap funtion kita harus membuat return value tuple
+dan ini sangat menyulitkan bahkan jika di baca funtion sulit dimngerti
+maka dari itu RUST menyedikana fitur REFERENCE */
+
+/* Reference adalah Pointer (petunjuk) yg bisa ikuti lokasi ke data aslinya di heap maupun stack. datanya sendiri dimiliki varibel lain bukan si reference
+untuk membuat reference bisa pake tanda & (and)
+dan sblmnya  tipe data str selalu kit abuat dalam bentuk &str itu karna deafult reference ke str */
+
+fn full_name_reference(first_name: &String, last_name: &String) -> String { //ini kita butuh datanya g butuh ownershipnya jdi tambhakan references
+    format!("{} {}", first_name, last_name) //untuk menggabungkan jdi fullname
+}
+
+#[test]
+fn test_reference () {
+     // Kedua variabel memiliki ownership atas String masing-masing
+    let first_name = String::from("Monster");
+    let last_name = String::from("sigma");
+
+     // Mengirim reference tanpa memindahkan ownership.
+    let name = full_name_reference(&first_name,&last_name); 
+    println!("{}",name);
+    println!("{}",first_name); 
+    println!("{}",last_name);
+}
+
+//Borrowing
+/* when we make reference, that action we called borrowing
+saat kita mencoba memodifikasivalue dri reference maka secara default hal itu tidak bisa dilakukan, jadi secara default reference immutable
+walaupun variable ownernya mutable*/
+// Mengubah value borrowing (error)
+
+// fn change_value(value: &String) {
+//     value.push_str("Test")   
+// }
+
+// #[test]
+// fn test_change_value() {
+//     let mut value = String::from("didit");
+//     change_value(&value);
+//     println!("{}",value);
+// }
+
+/* Mutable reference
+pada case ketika ketika kita ingin memodifikasi value dri reference maka kita bisa pake mutable refernce (&mut),
+namun ada ketentuan if use mutable reference, variable owner must mutable. if variable owner immutable maka  reference tidak bisa dilakukan.
+dan untuk menajmin keamanan dalam satu waktu hanya diperbolehkan membuat satu mutable refernce dan tidak ada reference lainnya
+Immutable dan mutable reference juga tidak boleh aktif bersamaan */
+
+fn change_value2(value: &mut String) {
+    value.push_str(" Test")   
+}
+
+#[test]
+fn test_change_value2() {
+    let mut value = String::from("didit");
+    change_value2(&mut value);
+    println!("{}",value);
+
+    // buat contoh keamanan
+    let valueborrowing1 = &mut value;
+    // let valueborrowing2 = &mut value; // nah ini g bisa soalnya ada 2 mutable refernce dalam satu waktu
+    change_value2(valueborrowing1);
+    // change_value2(valueborrowing2);
+    println!("{}",value);
+}
