@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="398" viewBox="0 0 880 398" role="img" aria-labelledby="title desc">
+  <title id="title">Ownership across a call to full_names</title>
+  <desc id="desc">The caller moves first_name and last_name into full_names. The function creates a joined String and returns all three in a tuple. The caller unpacks the tuple and owns all three Strings.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#4c1d95"/>
+    </marker>
+  </defs>
+  <rect width="880" height="398" rx="20" fill="#f8fafc"/>
+  <g font-family="system-ui, sans-serif" fill="#17233c">
+    <text x="24" y="43" font-size="27" font-weight="700">Ownership across a function call</text>
+    <text x="24" y="70" font-size="16" fill="#475569">Follow the Strings in the full_names exercise.</text>
+    <g fill="#fff" stroke="#cbd5e1">
+      <rect x="24" y="90" width="832" height="134" rx="14"/>
+      <rect x="24" y="240" width="832" height="134" rx="14"/>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="42" y="119">Calling the function</text>
+      <text x="42" y="269">Returning to the caller</text>
+    </g>
+    <g fill="#dbeafe" stroke="#93c5fd">
+      <rect x="42" y="134" width="292" height="72" rx="10"/>
+      <rect x="42" y="284" width="292" height="72" rx="10"/>
+    </g>
+    <g fill="#ede9fe" stroke="#c4b5fd">
+      <rect x="546" y="134" width="292" height="72" rx="10"/>
+      <rect x="546" y="284" width="292" height="72" rx="10"/>
+    </g>
+    <g font-size="14" font-weight="700">
+      <text x="56" y="159">Caller owns two Strings</text>
+      <text x="560" y="159">Function takes ownership</text>
+      <text x="56" y="309">Caller unpacks the tuple</text>
+      <text x="560" y="309">Function returns all three Strings</text>
+    </g>
+    <g font-family="Consolas, monospace" font-size="14">
+      <text x="56" y="184">"Monster" and "sigma"</text>
+      <text x="560" y="184">first_name, last_name</text>
+      <text x="56" y="334">first_name, last_name, name</text>
+      <text x="560" y="334">("Monster", "sigma", "Monster sigma")</text>
+    </g>
+    <g font-size="14" font-weight="600" text-anchor="middle" fill="#4c1d95">
+      <text x="440" y="154">Move two Strings in</text>
+      <text x="440" y="304">Move the tuple back</text>
+    </g>
+  </g>
+  <g stroke="#4c1d95" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M344 172H536"/>
+    <path d="M536 322H344"/>
+  </g>
+</svg>

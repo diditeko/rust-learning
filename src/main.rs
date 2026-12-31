@@ -718,3 +718,45 @@ fn test_change_value2() {
     // change_value2(valueborrowing2);
     println!("{}",value);
 }
+
+/* Dangling pointer
+kondisi dmna pointer reference menunjuk value yg tidak ada di memory
+kondisi ini di rust tidak diperbolehkan , contoh ketika kita mengembalikan reference dalam function maka scra otomatis value akan di hapus karena sudah keluar dri scope
+hasilnya pasti error*/ 
+
+// fn get_fullname(first_name: &String, last_name: &String) -> &String { // -> ini kita ganti jadi dri String jadi Referene 7String itu g boleh
+//     let name = format!("{} {}", first_name, last_name); //untuk menggabungkan jdi fullname
+//     return &name
+// }
+
+// #[test]
+// fn test_dangling () {
+//      // Kedua variabel memiliki ownership atas String masing-masing
+//     let first_name = String::from("Monster");
+//     let last_name = String::from("sigma");
+
+//      // Mengirim reference tanpa memindahkan ownership.
+//     let name = get_fullname(&first_name,&last_name); 
+//     println!("{}",name);
+//     println!("{}",first_name); 
+//     println!("{}",last_name);
+// }
+
+//soluisnya cukup kembalikan ownership ke string
+fn get_fullname(first_name: &String, last_name: &String) -> String { 
+    let name = format!("{} {}", first_name, last_name); //untuk menggabungkan jdi fullname
+    return name
+}
+
+#[test]
+fn test_dangling () {
+     // Kedua variabel memiliki ownership atas String masing-masing
+    let first_name = String::from("Monster");
+    let last_name = String::from("sigma");
+
+     // Mengirim reference tanpa memindahkan ownership.
+    let name = get_fullname(&first_name,&last_name); 
+    println!("{}",name);
+    println!("{}",first_name); 
+    println!("{}",last_name);
+}

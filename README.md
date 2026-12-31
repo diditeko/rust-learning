@@ -1,6 +1,6 @@
 # Learning Rust 🦀
 
-I'm learning Rust through small exercises in [src/main.rs](src/main.rs). My latest exercises use shared and mutable references to read or update a `String` that the caller still owns. This project uses Rust 2024 and has no external dependencies.
+I'm learning Rust through small exercises in [src/main.rs](src/main.rs). My latest exercise shows why a function returns an owned `String` when it creates new text. This project uses Rust 2024 and has no external dependencies.
 
 ## Run the exercises
 
@@ -20,7 +20,7 @@ Most exercises demonstrate behavior by printing values. Read the output to see w
 | Control flow | `if` expressions, loops, `break`, `continue`, and inclusive and exclusive ranges |
 | Functions | Parameters, return values, and recursion with a base case |
 | Memory and ownership | Stack and heap, move, `Copy`, `clone()`, and passing or returning owned values |
-| References and borrowing | Shared references with `&`, mutable references with `&mut`, and rules for overlapping borrows |
+| References and borrowing | Shared and mutable references, overlapping borrows, and dangling references |
 
 ## References and borrowing
 
@@ -47,6 +47,14 @@ cargo test --locked test_reference -- --nocapture
 cargo test --locked test_change_value2 -- --nocapture
 ```
 
+### Returning a value created inside a function
+
+In `test_dangling`, `get_fullname` borrows two input strings and uses `format!` to create a new local `String`. Returning `&name` would leave the caller with a reference to a local value that is dropped when the function returns, so Rust rejects it. Returning `name` as a `String` transfers ownership of the new text to the caller. The caller can still use both input strings.
+
+```sh
+cargo test --locked test_dangling -- --nocapture
+```
+
 ## Stack, heap, and ownership
 
 ![A String moves from name1 to name2 while its heap buffer stays in place.](docs/stack-heap-ownership.svg)
@@ -61,15 +69,7 @@ An `i32` implements `Copy`, so both bindings remain usable after assignment. Cal
 - `test_fullname` moves two strings into `full_name`. The function creates and returns a new joined string, which the caller owns.
 - `test_fullnames` moves in two strings and returns both originals alongside the joined string. The caller can use all three after unpacking the tuple.
 
-```mermaid
-sequenceDiagram
-    participant Caller
-    participant Fn as full_names
-    Caller->>Fn: Move first_name and last_name in
-    Note over Fn: Create the joined String
-    Fn-->>Caller: Return (first_name, last_name, joined name)
-    Note over Caller: Unpack the tuple into three bindings
-```
+![The caller moves two Strings into full_names and receives both originals plus the joined String in a tuple.](docs/ownership-across-function-calls.svg)
 
 ```sh
 cargo test test_hi -- --nocapture
